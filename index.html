@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5fbff">
- <meta name="description" content="SIMPLY_GAMES brings together SIMPLY_AIM, SIMPLY_ASSIST and SIMPLY_CLIPS — gaming technology, aim training and AI-powered gameplay assistance.">
-  <title>SIMPLY_GAMES | SIMPLY_AIM & SIMPLY_ASSIST</title>
+ <meta name="description" content="SIMPLY_GAMES brings together SIMPLY_AIM, SIMPLY_CLASH, SIMPLY_CLIPS and SIMPLY_ASSIST with one connected player identity.">
+  <title>SIMPLY_GAMES | Play. Create. Connect.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -39,9 +39,10 @@
   <nav id="mainNav">
     <a href="#about">About</a>
     <a href="#products">Products</a>
+    <a href="#players">Players</a>
     <a href="#features">Technology</a>
     <a href="#simply-assist-download">SIMPLY_ASSIST</a>
-    <a class="nav-cta" href="#review">Review the project</a>
+    <a class="nav-cta" href="#players">PLAYER SIGN IN ↗</a>
     <a href="https://www.youtube.com/@SIMPLYGAMESx" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
     <a href="https://www.instagram.com/simplyai_rblxrivals/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
   </nav>
@@ -84,12 +85,64 @@
     </section>
 
 
+
+    <section class="section player-section" id="players">
+      <div class="section-wrap">
+        <div class="section-heading centered">
+          <p class="eyebrow">SIMPLY_GAMES PLAYER NETWORK</p>
+          <h2>One identity. <span>Every game.</span></h2>
+          <p class="section-intro">Create a player profile, sign in, or try the local guest experience. This is an early development build.</p>
+        </div>
+        <div class="player-shell">
+          <div class="player-side">
+            <div class="player-emblem">S<span>+</span></div>
+            <p class="feature-number">PLAYER NETWORK · LOCAL ALPHA</p>
+            <h3>Your games.<br>Your identity.</h3>
+            <p>One Player ID is designed to connect your SIMPLY_GAMES experiences as the platform grows.</p>
+            <ul><li>Unique Player ID</li><li>Starter level and XP profile</li><li>Guest or registered profile</li></ul>
+          </div>
+          <div class="player-panel" id="accountPanel">
+            <div id="accountAuth">
+              <div class="account-tabs" role="tablist" aria-label="Player account options">
+                <button type="button" class="account-tab active" data-account-tab="guest">Guest</button>
+                <button type="button" class="account-tab" data-account-tab="login">Sign in</button>
+                <button type="button" class="account-tab" data-account-tab="register">Create account</button>
+              </div>
+              <form id="siteGuestForm" class="account-form active">
+                <label for="siteGuestName">DISPLAY NAME</label><input id="siteGuestName" maxlength="20" placeholder="Your player name" autocomplete="nickname">
+                <button class="button primary account-submit" type="submit">CREATE GUEST PLAYER ↗</button>
+              </form>
+              <form id="siteLoginForm" class="account-form">
+                <label for="siteLoginUser">USERNAME</label><input id="siteLoginUser" autocomplete="username" required>
+                <label for="siteLoginPass">PASSWORD</label><input id="siteLoginPass" type="password" autocomplete="current-password" required>
+                <button class="button primary account-submit" type="submit">SIGN IN ↗</button>
+              </form>
+              <form id="siteRegisterForm" class="account-form">
+                <label for="siteRegName">DISPLAY NAME</label><input id="siteRegName" maxlength="20" required>
+                <label for="siteRegUser">USERNAME</label><input id="siteRegUser" minlength="3" maxlength="18" pattern="[A-Za-z0-9_]+" required autocomplete="username">
+                <label for="siteRegPass">PASSWORD · MINIMUM 10 CHARACTERS</label><input id="siteRegPass" type="password" minlength="10" required autocomplete="new-password">
+                <button class="button primary account-submit" type="submit">CREATE PLAYER ACCOUNT ↗</button>
+              </form>
+              <p class="account-notice" id="accountNotice" role="status">Connect the local SIMPLY_GAMES account server to use these options.</p>
+            </div>
+            <div id="sitePlayerProfile" class="site-player-profile" hidden>
+              <div class="profile-heading"><div><p class="feature-number">PLAYER PROFILE</p><h3 id="sitePlayerName">PLAYER</h3><p id="sitePlayerId" class="player-id">SG-000000</p></div><button type="button" id="siteSignOut" class="signout-button">SIGN OUT</button></div>
+              <div class="player-stats"><div><small>LEVEL</small><b id="siteLevel">1</b></div><div><small>XP</small><b id="siteXp">0</b></div><div><small>MATCHES</small><b id="siteMatches">0</b></div><div><small>WINS</small><b id="siteWins">0</b></div></div>
+              <span id="siteAccountType" class="account-type-label">GUEST PLAYER</span>
+              <p class="account-notice">Starter profile connected. Friends, cloud sync, matchmaking and ranked progression are future milestones.</p>
+            </div>
+          </div>
+        </div>
+        <p class="account-disclaimer">Development notice: accounts currently use local JSON storage on your own development server. This is not cloud registration and must not be exposed to the public internet or used with reused passwords.</p>
+      </div>
+    </section>
+
     <section class="section features-section" id="products">
       <div class="section-wrap">
         <div class="section-heading centered">
           <p class="eyebrow">THE SIMPLY_GAMES ECOSYSTEM</p>
           <h2>Choose your <span>experience.</span></h2>
-          <p class="section-intro">Three products under one brand. Start training with SIMPLY_AIM or explore the SIMPLY_ASSIST project.</p>
+          <p class="section-intro">Four products. One connected gaming ecosystem. Choose your next experience.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
@@ -100,6 +153,13 @@
             <p><a class="button primary" href="https://simply-aim.netlify.app/aim-2d.html" target="_blank" rel="noopener noreferrer">Open 2D Trainer ↗</a></p>
             <p><a class="button secondary" href="https://simply-aim.netlify.app/aim-3d.html" target="_blank" rel="noopener noreferrer">Enter 3D Arena ↗</a></p>
           </article>
+          <article class="feature-card clash-card">
+            <div class="feature-icon">⚔</div>
+            <p class="feature-number">02 / MULTIPLAYER FPS · ALPHA</p>
+            <h3>SIMPLY_CLASH</h3>
+            <p>An original arena FPS in development, with movement, weapons and AI opponents in its local playable prototype.</p>
+            <span class="button secondary" aria-disabled="true">Playable local alpha · Online features in development</span>
+          </article>
           <article class="feature-card">
             <div class="feature-icon">✳</div>
             <p class="feature-number">02 / AI GAMEPLAY ASSISTANCE</p>
@@ -109,7 +169,7 @@
           </article>
           <article class="feature-card">
             <div class="feature-icon">▣</div>
-            <p class="feature-number">03 / CLIP STUDIO · PAUSED</p>
+            <p class="feature-number">04 / CLIP STUDIO · IN DEVELOPMENT</p>
             <h3>SIMPLY_CLIPS</h3>
             <p>Gameplay recording and editing studio. This product is part of the ecosystem, but its integration is currently paused.</p>
           </article>
@@ -275,7 +335,7 @@
 
   <footer class="site-footer">
     <a class="brand" href="#home"><span class="brand-mark">S</span><span>SIMPLY_<b>GAMES</b></span></a>
-    <p>Gaming technology, aim training and AI innovation.</p>
+    <p>Gaming technology, competitive play and AI innovation.</p>
     <nav class="social-links" aria-label="Social media">
       <a href="https://www.youtube.com/@SIMPLYGAMESx" target="_blank" rel="noopener noreferrer" aria-label="SIMPLY_GAMES on YouTube">▶ YouTube</a>
       <a href="https://www.instagram.com/simplyai_rblxrivals/" target="_blank" rel="noopener noreferrer" aria-label="SIMPLY_GAMES on Instagram">◎ Instagram</a>
